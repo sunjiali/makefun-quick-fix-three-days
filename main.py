@@ -21,6 +21,8 @@ def join_fragments(groups):
 def build_entry():
     entry = join_fragments([OPENING, TIMELINE, CONFIRMATION, TWIST])
     assert "\n" not in entry, "entry must be a single line"
+    assert "  " not in entry, "fragment joins must not leave double spaces"
+    assert entry == entry.strip(), "no leading/trailing whitespace"
     assert 1 <= len(entry) <= 280, f"entry length out of range: {len(entry)}"
     return entry
 
